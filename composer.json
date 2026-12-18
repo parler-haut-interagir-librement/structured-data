@@ -1,6 +1,6 @@
 {
     "name": "phil/structured-data",
-    "description": "The schema.org graph of a page as values: immutable nodes with factories for the common types, stable @id, a @graph that merges the nodes of one @id and lifts nested ones, languages, validation of required and recommended properties, JSON-LD safe inside a script element, and a reader of the JSON-LD of a page",
+    "description": "Help search engines understand your pages: the schema.org graph of a page built from typed nodes, merged by @id, checked, and printed safely as JSON-LD.",
     "license": "MIT",
     "type": "library",
     "keywords": [
@@ -24,7 +24,7 @@
         "ext-dom": "*",
         "ext-json": "*",
         "ext-libxml": "*",
-        "phil/url": "^0.1.3@dev"
+        "phil/url": "^0.2@dev || ^0.3@dev"
     },
     "require-dev": {
         "phpunit/phpunit": "^13.4"
@@ -43,7 +43,7 @@
     },
     "extra": {
         "branch-alias": {
-            "dev-main": "0.1.x-dev"
+            "dev-main": "0.2.x-dev"
         }
     }
 }

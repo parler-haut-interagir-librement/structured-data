@@ -1,5 +1,7 @@
 # phil/structured-data
 
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/parler-haut-interagir-librement/structured-data/badge)](https://scorecard.dev/viewer/?uri=github.com/parler-haut-interagir-librement/structured-data)
+
 **The schema.org graph of a page as values: nodes from every part of a site, merged by `@id`, checked, and printed
 as one JSON-LD script element.**
 
@@ -10,7 +12,8 @@ one that lacks what its type needs, and any other type takes free properties. A 
 site give: two nodes with one `@id` become one, a nested node with an `@id` rises to the top and leaves a reference, and
 the graph may carry the language of its texts. `JsonLd` writes it as one `<script type="application/ld+json">` element
 that no value can close. The `Validator` reports what each node needs and lacks, as errors, and what it should have, as
-warnings. `JsonLdReader` reads the JSON-LD of a page back.
+warnings, by Google's rules for the types it shows as rich results. `ApprovedRevision` draws the structured data of a
+record from its approved revision, never from a draft. `JsonLdReader` reads the JSON-LD of a page back.
 
 It is for any PHP site that wants search engines and other readers to understand its pages: a site whose
 organisation, breadcrumb and content come from different packages, a catalogue of software packages, a shop, a
@@ -27,10 +30,11 @@ validator.
 |---|---|
 | `Node`, `Reference`, `LanguageString`, `Id`, `LanguageTag` | Implemented and tested |
 | `Graph`: merging by `@id`, nested nodes lifted, language | Implemented and tested |
-| Factories of 19 common types, and the enums of their values | Implemented and tested |
+| Factories of 21 common types, and the enums of their values; free shipping from a threshold | Implemented and tested |
 | `Schema`: checked factories of the 12 types a site gives most | Implemented and tested |
 | `JsonLd`: the JSON-LD and its script element, with a nonce | Implemented and tested |
-| `Validator`, `Rules`, `TypeRules`, `Report` | Implemented and tested |
+| `Validator`, `Rules` aligned on Google's rich results, `TypeRules`, `Report` | Implemented and tested |
+| `ApprovedRevision`: structured data from the approved revision, never a draft | Implemented and tested |
 | `JsonLdReader`: the JSON-LD of a page read back | Implemented, tested and fuzzed |
 
 ## Documentation
@@ -63,7 +67,7 @@ echo JsonLd::script($graph);
 
 ## Requirements
 
-PHP 8.5 or later, with the DOM, JSON and libxml extensions; `phil/url` 0.1.3, which requires the intl, mbstring and URI
+PHP 8.5 or later, with the DOM, JSON and libxml extensions; `phil/url` 0.1.6, which requires the intl, mbstring and URI
 extensions.
 
 ## Contributing
